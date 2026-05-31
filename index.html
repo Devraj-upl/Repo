@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>CashService | Instant Cash with UPI/QR/GPay/PhonePe</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="bg-gradient"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-bolt"></i>
+                <span>Cash<span class="highlight">Service</span></span>
+            </div>
+            <div class="nav-buttons">
+                <button onclick="location.href='/history'" class="nav-btn">
+                    <i class="fas fa-history"></i> History
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Card -->
+        <div class="glass-card main-card">
+            <h1 class="title">Get Cash <span class="highlight">Instantly</span></h1>
+            <p class="subtitle">Multiple payment options • UPI • QR • Cards • NetBanking</p>
+
+            <!-- Amount Input -->
+            <div class="input-group">
+                <label><i class="fas fa-money-bill-wave"></i> Enter Amount (₹)</label>
+                <div class="amount-input-wrapper">
+                    <span class="currency-symbol">₹</span>
+                    <input type="number" id="amount" placeholder="0" min="1" step="1">
+                </div>
+                <div class="limit-info">
+                    <i class="fas fa-info-circle"></i> Service charge: ₹10 per ₹1000 (Max ₹1000)
+                </div>
+            </div>
+
+            <!-- Calculation Display -->
+            <div class="calculation-card">
+                <div class="calc-row">
+                    <span>Customer Amount</span>
+                    <span class="calc-value" id="displayAmount">₹0</span>
+                </div>
+                <div class="calc-row service-row">
+                    <span>Service Charge</span>
+                    <span class="calc-value" id="displayCharge">₹0</span>
+                </div>
+                <div class="calc-divider"></div>
+                <div class="calc-row total-row">
+                    <span>Total Payable</span>
+                    <span class="calc-value total-value" id="displayTotal">₹0</span>
+                </div>
+            </div>
+
+            <!-- Payment Methods -->
+            <div class="payment-methods">
+                <h3><i class="fas fa-credit-card"></i> Select Payment Method</h3>
+                <div class="methods-grid">
+                    <button class="method-btn" data-method="upi">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>UPI</span>
+                    </button>
+                    <button class="method-btn" data-method="qr">
+                        <i class="fas fa-qrcode"></i>
+                        <span>QR Code</span>
+                    </button>
+                    <button class="method-btn" data-method="phonepe">
+                        <i class="fab fa-google-pay"></i>
+                        <span>PhonePe</span>
+                    </button>
+                    <button class="method-btn" data-method="gpay">
+                        <i class="fab fa-google"></i>
+                        <span>Google Pay</span>
+                    </button>
+                    <button class="method-btn" data-method="paytm">
+                        <i class="fas fa-rupee-sign"></i>
+                        <span>Paytm</span>
+                    </button>
+                    <button class="method-btn" data-method="bhim">
+                        <i class="fas fa-qrcode"></i>
+                        <span>BHIM UPI</span>
+                    </button>
+                    <button class="method-btn" data-method="card">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Cards</span>
+                    </button>
+                    <button class="method-btn" data-method="netbanking">
+                        <i class="fas fa-university"></i>
+                        <span>Net Banking</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pay Button -->
+            <button id="payBtn" class="pay-btn" disabled>
+                <span class="btn-text">Proceed to Pay</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- QR Modal -->
+        <div id="qrModal" class="modal">
+            <div class="modal-content glass-card">
+                <div class="modal-header">
+                    <h2><i class="fas fa-qrcode"></i> Scan QR Code</h2>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body" style="text-align: center;">
+                    <div id="qrCodeContainer"></div>
+                    <p class="qr-instructions">Scan with any UPI app (PhonePe, GPay, Paytm, BHIM)</p>
+                    <button id="checkPaymentBtn" class="secondary-btn">I've Made the Payment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="spinner"></div>
+        <p>Processing your payment...</p>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
